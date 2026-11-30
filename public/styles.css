@@ -1,0 +1,13 @@
+:root{
+    --bg: #220901,
+    --panel: #621708,
+    --card: #941b0c,
+    --text: #bc3908,
+    --accent: #f6aa1c
+}
+
+
+body {
+    background: var(--bg);
+}
+
