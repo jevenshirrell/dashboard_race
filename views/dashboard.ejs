@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<section class="tabs">
+    <button>Upcoming</button>
+    <button>New</button>
+    <button>Other</button>
+</section>
+<section id="items" class="panel">
+    <% data.forEach(item => { %>
+        <%- include('partials/item', item) %>
+    <% }) %>
+</section>
+
+<%- include('partials/footer') %>

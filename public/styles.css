@@ -1,13 +1,151 @@
 :root{
-    --bg: #220901,
-    --panel: #621708,
-    --card: #941b0c,
-    --text: #bc3908,
-    --accent: #f6aa1c
+    --bg: #220901;
+    --panel: #621708;
+    --card: #941b0c;
+    --text: #bc3908;
+    --accent: #f6aa1c;
 }
 
+@font-face {
+    font-family: "Humane";
+    src: url('assets/fonts/Humane-VF.ttf');
+    font-weight: 600;
+}
 
+/* Defaults */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
 body {
-    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1rem;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Helvetica Neue", Helvetica;
+    font-weight: bold;
+}
+button {
+    font-family: "Helvetica Neue", Helvetica;
+    font-weight: bold;
+    border: none;
+    text-transform: uppercase;
+    font-size: 1rem;
+    padding: .5rem;
+    border-radius: 1rem;
+    background-color: var(--panel);
+    color: var(--accent);
+    border: 3px solid var(--accent);
+}
+button:hover {
+    cursor: pointer;
+    border-color: color-mix(in srgb, var(--accent), black 10%);
+    color: color-mix(in srgb, var(--accent), black 10%);
+}
+button:active {
+    border-color: color-mix(in srgb, var(--accent), black 25%);
+    color: color-mix(in srgb, var(--accent), black 25%);
 }
 
+.panel {
+    background-color: var(--panel);
+    padding: 1rem;
+    border-radius: 3rem;
+}
+.card {
+    background-color: var(--card);
+    padding: 1rem;
+    border-radius: 2rem;
+}
+
+/* Header */
+header {
+    font-family: "Humane";
+    font-size: 6rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Dashboard */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.tabs button {
+    border: none;
+    background-color: transparent;
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+.tabs button:hover {
+    cursor: pointer;
+    color: color-mix(in srgb, var(--accent), black 10%);
+}
+.tabs button:active {
+    color: color-mix(in srgb, var(--accent), black 25%);
+}
+
+/* Items */
+#items {
+    display: flex;
+    gap: .25rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+}
+.item {
+    display: flex;
+    gap: .5rem;
+    flex-direction: column;
+}
+.item .pill {
+    background-color: var(--panel);
+    border: 3px solid var(--text);
+    border-radius: 1rem;
+    padding: .35rem;
+    align-self: flex-start;
+}
+.item .info {
+    display: flex;
+    gap: .25rem;
+    align-items: center;
+}
+.item .info .text {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+}
+.item .info .text h2 {
+    color: var(--accent);
+    font-family: "Humane";
+    font-size: 5rem;
+}
+.item .info .text h3 {
+    color: var(--panel);
+    font-size: 2rem;
+}
+.item .info .text .artists {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+}
+.item .info .text .artists .a {
+    display: flex;
+    gap: .25rem;
+    font-size: 1.5rem;
+}
+.item .info .text .artists .a p {
+    margin-right: .25rem;
+}
+.item .info .text .artists .a .icon {
+    height: 1.5rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    text-transform: uppercase;
+}
