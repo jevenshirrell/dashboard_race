@@ -2,6 +2,7 @@ const path = require('path')
 const express = require('express')
 const {ApiError, createGuard, validate} = require('./guard-kit')
 const {getNew, getUpcoming, getOther} = require('./controllers/controller')
+const optional = require('./util/optional')
 
 const guard = createGuard()
 const app = express()
@@ -13,21 +14,30 @@ app.use(express.json())
 app.use(express.urlencoded())
 app.use(express.static(path.join(__dirname, '../', 'public'))) // public folder as home folder, this is why assets are stored/referenced from here
 
-
+// Routes
 app.get('/sequential', async (req, res) => {
   const start = Date.now()
-  const upcomingData = await getUpcoming()
-  const newData = await getNew()
-  const otherData = await getOther()
 
-  res.render('dashboard', {
-    loadTime:Date.now() - start,
-    tabs:{ upcomingData, newData, otherData }
-  })
+  try {
+    const upcomingData = await getUpcoming()
+    const newData = await optional(getNew)
+    const otherData = await optional(getOther)
+    
+    res.render('dashboard', {
+      loadTime:Date.now() - start,
+      tabs:{ upcomingData, newData, otherData }
+    })
+  } catch (err) {
+    if (upcomingData.length === 0) throw err
+  }
+
 })
 app.get('/parallel', async (req, res) => {
   const start = Date.now()
-  const [upcomingData, newData, otherData] = await Promise.all([ getUpcoming(), getNew(), getOther() ])
+  const [upcomingData, newData, otherData] = await Promise
+    .allSettled([ getUpcoming(), optional(getNew), optional(getOther) ])
+    .then((i) => {if (i.status === 'fulfilled') i.value})
+    .catch(() => {console.log(upcomingData); if (upcomingData.length === 0) throw err})
 
   res.render('dashboard', {
     loadTime:Date.now() - start,
@@ -35,8 +45,11 @@ app.get('/parallel', async (req, res) => {
   })
 })
 
-// 404
-// app.use(/.*/, (req, res) => res.status(404).render('not-found'))
+// Error
+app.use((err, req, res, next) => {
+  console.log(err.message)
+  res.render('error', {loadTime:0})
+})
 
 app.listen(5000, () => {
     console.log(`Server listening on http://localhost:5000`)

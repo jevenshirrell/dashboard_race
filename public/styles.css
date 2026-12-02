@@ -170,3 +170,11 @@ footer {
     text-align: center;
     text-transform: uppercase;
 }
+
+/* Error page */
+#err, .items .unavailable {
+    color: var(--accent);
+    text-align: center;
+    font-size: 2rem;
+    text-transform: uppercase;
+}

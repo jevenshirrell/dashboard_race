@@ -1,6 +1,5 @@
 <%- include('partials/header') %>
 
-<main>
     <section class="tabs">
         <button id="upcoming">Upcoming</button>
         <button id="new">New</button>
@@ -12,16 +11,24 @@
         <% }) %>
     </section>
     <section id="newTab" class="items panel hidden">
-        <% tabs.newData.forEach(item => { %>
-            <%- include('partials/item', item) %>
-        <% }) %>
+        <% if (tabs.newData.length < 1) { %>
+            <p class="unavailable">Sorry, this tab is currently unavailable</p>
+        <% } else { %>
+            <% tabs.newData.forEach(item => { %>
+                <%- include('partials/item', item) %>
+             <% }) %>
+        <% } %>
+
     </section>
     <section id="otherTab" class="items panel hidden">
-        <% tabs.otherData.forEach(item => { %>
-            <%- include('partials/item', item) %>
-        <% }) %>
+        <% if (tabs.otherData.length < 1) { %>
+            <p class="unavailable">Sorry, this tab is currently unavailable</p>
+        <% } else { %>
+            <% tabs.otherData.forEach(item => { %>
+                <%- include('partials/item', item) %>
+            <% }) %>
+        <% } %>
     </section>
-</main>
 
 <script>
     $(function() {
