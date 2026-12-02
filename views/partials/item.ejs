@@ -1,7 +1,10 @@
 <article class="item card">
-    <p class="pill"><%= type %></p>
+    <div class="top">
+        <p class="pill"><%= type %></p>
+        <a href="<%= sourceUrl %>" class="goTo" target="_blank"><button>Go To</button></a>
+    </div>
     <div class="info">
-        <img src="<%= imageUrl %>">
+        <img src="<%= imageUrl %>" class="cover">
         <div class="text">
             <h3><%= releaseDate %></h3>
             <h2><%= name %></h2>
@@ -9,13 +12,14 @@
                 <% artist.forEach(a => { %>
                     <div class="a">
                         <p><%= a.name %></p>
-                        <a href="<%= a.spotify %>"><img src="assets/imgs/spotify.svg" class="icon"></a>
-                        <a href="<%= a.appleMusic %>"><img src="assets/imgs/appleMusic.svg" class="icon"></a>
-                        <a href="<%= a.instagram %>"><img src="assets/imgs/instagram.svg" class="icon"></a>
+                        <div class="icons">
+                            <a href="<%= a.spotify %>"><img src="assets/imgs/spotify.svg" class="icon"></a>
+                            <a href="<%= a.appleMusic %>"><img src="assets/imgs/appleMusic.svg" class="icon"></a>
+                            <a href="<%= a.instagram %>"><img src="assets/imgs/instagram.svg" class="icon"></a>
+                        </div>
                     </div>
                 <% }) %>
             </div>
         </div>
     </div>
-    <a href="<%= sourceUrl %>" class="goTo"><button>Go To</button></a>
 </article>

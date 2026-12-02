@@ -14,28 +14,25 @@ app.use(express.urlencoded())
 app.use(express.static(path.join(__dirname, '../', 'public'))) // public folder as home folder, this is why assets are stored/referenced from here
 
 
-app.get('/', (req, res) => {
-    res.render('dashboard', {data:[{
-    "releaseDate": "2026-11-27",
-    "name": "Revival's in the Air",
-    "artist": [
-      {
-        "name": "Forrest Frank",
-        "spotify": "https://open.spotify.com/search/Forrest%20Frank/artists",
-        "instagram": "https://www.instagram.com/forrestfrank/",
-        "appleMusic": "https://music.apple.com/us/artist/forrest-frank/1436657314"
-      },
-      {
-        "name": "Elevation Rhythm",
-        "spotify": "https://open.spotify.com/search/Elevation%20Rhythm/artists",
-        "instagram": "https://www.instagram.com/elevationrhythm/",
-        "appleMusic": "https://music.apple.com/us/search?term=Elevation%20Rhythm"
-      }
-    ],
-    "type": "single",
-    "imageUrl": "https://picsum.photos/seed/revivals-in-the-air/400/400",
-    "sourceUrl": "https://www.jesusfreakhideout.com/releases/default.asp"
-  }]})
+app.get('/sequential', async (req, res) => {
+  const start = Date.now()
+  const upcomingData = await getUpcoming()
+  const newData = await getNew()
+  const otherData = await getOther()
+
+  res.render('dashboard', {
+    loadTime:Date.now() - start,
+    tabs:{ upcomingData, newData, otherData }
+  })
+})
+app.get('/parallel', async (req, res) => {
+  const start = Date.now()
+  const [upcomingData, newData, otherData] = await Promise.all([ getUpcoming(), getNew(), getOther() ])
+
+  res.render('dashboard', {
+    loadTime:Date.now() - start,
+    tabs:{ upcomingData, newData, otherData }
+  })
 })
 
 // 404

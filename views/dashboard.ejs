@@ -1,14 +1,35 @@
 <%- include('partials/header') %>
 
-<section class="tabs">
-    <button>Upcoming</button>
-    <button>New</button>
-    <button>Other</button>
-</section>
-<section id="items" class="panel">
-    <% data.forEach(item => { %>
-        <%- include('partials/item', item) %>
-    <% }) %>
-</section>
+<main>
+    <section class="tabs">
+        <button id="upcoming">Upcoming</button>
+        <button id="new">New</button>
+        <button id="other">Other</button>
+    </section>
+    <section id="upcomingTab" class="items panel">
+        <% tabs.upcomingData.forEach(item => { %>
+            <%- include('partials/item', item) %>
+        <% }) %>
+    </section>
+    <section id="newTab" class="items panel hidden">
+        <% tabs.newData.forEach(item => { %>
+            <%- include('partials/item', item) %>
+        <% }) %>
+    </section>
+    <section id="otherTab" class="items panel hidden">
+        <% tabs.otherData.forEach(item => { %>
+            <%- include('partials/item', item) %>
+        <% }) %>
+    </section>
+</main>
+
+<script>
+    $(function() {
+        $('.tabs button').on('click', function () {
+            $('.items').addClass('hidden')
+            $(`#${this.id}Tab`).removeClass('hidden')
+        })
+    })
+</script>
 
 <%- include('partials/footer') %>

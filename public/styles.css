@@ -32,21 +32,18 @@ button {
     font-weight: bold;
     border: none;
     text-transform: uppercase;
-    font-size: 1rem;
+    font-size: 1.5rem;
     padding: .5rem;
     border-radius: 1rem;
-    background-color: var(--panel);
-    color: var(--accent);
-    border: 3px solid var(--accent);
+    background-color: var(--accent);
+    color: var(--text);
 }
 button:hover {
     cursor: pointer;
-    border-color: color-mix(in srgb, var(--accent), black 10%);
-    color: color-mix(in srgb, var(--accent), black 10%);
+    background-color: color-mix(in srgb, var(--accent), black 10%);
 }
 button:active {
-    border-color: color-mix(in srgb, var(--accent), black 25%);
-    color: color-mix(in srgb, var(--accent), black 25%);
+    background-color: color-mix(in srgb, var(--accent), black 25%);
 }
 
 .panel {
@@ -58,6 +55,9 @@ button:active {
     background-color: var(--card);
     padding: 1rem;
     border-radius: 2rem;
+}
+.hidden {
+    display: none !important;
 }
 
 /* Header */
@@ -89,29 +89,48 @@ header {
 }
 
 /* Items */
-#items {
-    display: flex;
-    gap: .25rem;
-    flex-direction: column;
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 625px));
+    gap: .75rem;
     justify-content: center;
-    align-items: stretch;
+    width: 100%;
+    /* justify-content: center; */
 }
 .item {
     display: flex;
     gap: .5rem;
     flex-direction: column;
+    width: 625px;
+    justify-content: center;
+    align-items: center;
 }
-.item .pill {
+.item .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.item .top .pill {
     background-color: var(--panel);
     border: 3px solid var(--text);
     border-radius: 1rem;
     padding: .35rem;
     align-self: flex-start;
+    text-transform: uppercase;
 }
 .item .info {
     display: flex;
-    gap: .25rem;
+    gap: .5rem;
     align-items: center;
+    justify-content: start;
+    width: 100%;
+}
+.item .info .cover {
+    border-radius: 1rem;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
 }
 .item .info .text {
     display: flex;
@@ -134,13 +153,15 @@ header {
 }
 .item .info .text .artists .a {
     display: flex;
-    gap: .25rem;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
     font-size: 1.5rem;
 }
-.item .info .text .artists .a p {
-    margin-right: .25rem;
+.item .info .text .artists .a .icons {
+    display: flex;
+    gap: .25rem;
 }
-.item .info .text .artists .a .icon {
+.item .info .text .artists .a .icons .icon {
     height: 1.5rem;
 }
 
