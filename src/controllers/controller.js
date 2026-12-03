@@ -7,7 +7,7 @@ const data = {
 
 
 async function getNew() {
-    return simulate(data.newReleases, 1200, 1)
+    return simulate(data.newReleases, 1200)
 }
 
 async function getUpcoming() {

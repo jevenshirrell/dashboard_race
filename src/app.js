@@ -15,10 +15,10 @@ app.use(express.urlencoded())
 app.use(express.static(path.join(__dirname, '../', 'public'))) // public folder as home folder, this is why assets are stored/referenced from here
 
 // Routes
-app.get('/sequential', async (req, res) => {
-  const start = Date.now()
-
+app.get('/sequential', async (req, res, next) => {
   try {
+    const start = Date.now()
+
     const upcomingData = await getUpcoming()
     const newData = await optional(getNew)
     const otherData = await optional(getOther)
@@ -28,21 +28,23 @@ app.get('/sequential', async (req, res) => {
       tabs:{ upcomingData, newData, otherData }
     })
   } catch (err) {
-    if (upcomingData.length === 0) throw err
+    next(err)
   }
 
 })
-app.get('/parallel', async (req, res) => {
-  const start = Date.now()
-  const [upcomingData, newData, otherData] = await Promise
-    .allSettled([ getUpcoming(), optional(getNew), optional(getOther) ])
-    .then((i) => {if (i.status === 'fulfilled') i.value})
-    .catch(() => {console.log(upcomingData); if (upcomingData.length === 0) throw err})
-
-  res.render('dashboard', {
-    loadTime:Date.now() - start,
-    tabs:{ upcomingData, newData, otherData }
-  })
+app.get('/parallel', async (req, res, next) => {
+  try {
+    const start = Date.now()
+    
+    const [upcomingData, newData, otherData] = await Promise.all([ getUpcoming(), optional(getNew), optional(getOther) ])
+  
+    res.render('dashboard', {
+      loadTime:Date.now() - start,
+      tabs:{ upcomingData, newData, otherData }
+    })
+  } catch (err) {
+    next(err)
+  }
 })
 
 // Error
